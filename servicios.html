@@ -1,60 +1,244 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nuestros Servicios</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios - MiSitio</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+<body class="bg-gray-50 font-sans">
 
-  <!-- Navegación -->
-  <header class="bg-white shadow-sm sticky top-0 z-50">
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="font-bold text-xl text-indigo-600">MiMarca</a>
-      <div class="flex space-x-6">
-        <a href="servicios.html" class="text-indigo-600 font-semibold">Servicios</a>
-        <a href="caracteristicas.html" class="text-slate-600 hover:text-indigo-600 transition">Características</a>
-        <a href="contacto.html" class="text-slate-600 hover:text-indigo-600 transition">Contacto</a>
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        
+        <!-- Logo -->
+        <div class="flex items-center">
+          <a href="index.html" class="text-xl font-bold text-indigo-600 hover:text-indigo-800 transition">
+            MiSitio
+          </a>
+        </div>
+
+        <!-- Links desktop -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-medium transition">Inicio</a>
+          <a href="servicios.html" class="text-indigo-600 font-semibold">Servicios</a>
+          <a href="caracteristicas.html" class="text-gray-700 hover:text-indigo-600 font-medium transition">Características</a>
+          <a href="contactos.html" class="text-gray-700 hover:text-indigo-600 font-medium transition">Contacto</a>
+          
+          <button onclick="openLogin()" 
+                  class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition font-medium">
+            Iniciar sesión
+          </button>
+        </div>
+
+        <!-- Botón hamburguesa -->
+        <div class="md:hidden flex items-center">
+          <button id="menu-btn" class="text-gray-700 hover:text-indigo-600 focus:outline-none">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
       </div>
-    </nav>
-  </header>
+    </div>
 
-  <!-- Hero Section -->
-  <section class="bg-indigo-600 text-white py-16 px-4 text-center">
-    <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Soluciones diseñadas para tu negocio</h1>
-    <p class="max-w-2xl mx-auto text-indigo-100 text-lg">Ofrecemos un conjunto de servicios especializados para acelerar el crecimiento digital de tu empresa.</p>
+    <!-- Menú móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+      <div class="px-4 pt-2 pb-4 space-y-2">
+        <a href="index.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Inicio</a>
+        <a href="servicios.html" class="block py-2 text-indigo-600 font-semibold">Servicios</a>
+        <a href="caracteristicas.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Características</a>
+        <a href="contactos.html" class="block py-2 text-gray-700 hover:text-indigo-600 font-medium">Contacto</a>
+        <button onclick="openLogin()" 
+                class="w-full mt-2 bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition">
+          Iniciar sesión
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Nuestros Servicios</h1>
+      <p class="text-lg md:text-xl opacity-90 max-w-2xl mx-auto">
+        Soluciones digitales completas para hacer crecer tu negocio
+      </p>
+    </div>
   </section>
 
-  <!-- Grid de Servicios -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 flex-grow">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      
-      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
-        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">01</div>
-        <h3 class="text-xl font-bold mb-2">Desarrollo Web</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Sitios y aplicaciones web a medida, rápidos, seguros y completamente optimizados para motores de búsqueda.</p>
-      </div>
+  <!-- ===================== SERVICIOS ===================== -->
+  <section class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Servicio 1 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition">
+          <div class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center text-3xl mb-5">🚀</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Desarrollo Web</h3>
+          <p class="text-gray-600 mb-4">
+            Sitios web modernos, rápidos y optimizados para SEO. Desde landing pages hasta plataformas complejas.
+          </p>
+          <ul class="text-sm text-gray-500 space-y-1">
+            <li>✓ Diseño responsive</li>
+            <li>✓ Optimización de velocidad</li>
+            <li>✓ CMS personalizado</li>
+          </ul>
+        </div>
 
-      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
-        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">02</div>
-        <h3 class="text-xl font-bold mb-2">Diseño UI/UX</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Interfaces intuitivas y atractivas centrándonos en la mejor experiencia posible para tus usuarios.</p>
-      </div>
+        <!-- Servicio 2 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition">
+          <div class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center text-3xl mb-5">📱</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Aplicaciones Móviles</h3>
+          <p class="text-gray-600 mb-4">
+            Apps nativas y multiplataforma para iOS y Android que ofrecen una experiencia excepcional.
+          </p>
+          <ul class="text-sm text-gray-500 space-y-1">
+            <li>✓ React Native / Flutter</li>
+            <li>✓ Integración con APIs</li>
+            <li>✓ Publicación en stores</li>
+          </ul>
+        </div>
 
-      <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition">
-        <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold text-xl mb-6">03</div>
-        <h3 class="text-xl font-bold mb-2">Consultoría Cloud</h3>
-        <p class="text-slate-600 text-sm leading-relaxed">Migración, optimización y gestión de infraestructura en la nube para garantizar escalabilidad.</p>
-      </div>
+        <!-- Servicio 3 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition">
+          <div class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center text-3xl mb-5">🎨</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Diseño UI/UX</h3>
+          <p class="text-gray-600 mb-4">
+            Interfaces atractivas y fáciles de usar, centradas en la experiencia del usuario.
+          </p>
+          <ul class="text-sm text-gray-500 space-y-1">
+            <li>✓ Prototipos interactivos</li>
+            <li>✓ Design systems</li>
+            <li>✓ Pruebas de usabilidad</li>
+          </ul>
+        </div>
 
+        <!-- Servicio 4 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition">
+          <div class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center text-3xl mb-5">🛒</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">E-commerce</h3>
+          <p class="text-gray-600 mb-4">
+            Tiendas online completas con pasarelas de pago, gestión de inventario y panel de administración.
+          </p>
+          <ul class="text-sm text-gray-500 space-y-1">
+            <li>✓ Shopify / WooCommerce</li>
+            <li>✓ Pagos seguros</li>
+            <li>✓ Integración logística</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 5 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition">
+          <div class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center text-3xl mb-5">📊</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Marketing Digital</h3>
+          <p class="text-gray-600 mb-4">
+            Estrategias de SEO, SEM y redes sociales para aumentar tu visibilidad y conversiones.
+          </p>
+          <ul class="text-sm text-gray-500 space-y-1">
+            <li>✓ SEO técnico</li>
+            <li>✓ Campañas Google Ads</li>
+            <li>✓ Gestión de redes</li>
+          </ul>
+        </div>
+
+        <!-- Servicio 6 -->
+        <div class="bg-white p-8 rounded-xl shadow-md hover:shadow-xl transition">
+          <div class="w-14 h-14 bg-indigo-100 rounded-lg flex items-center justify-center text-3xl mb-5">🔧</div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Mantenimiento</h3>
+          <p class="text-gray-600 mb-4">
+            Soporte continuo, actualizaciones de seguridad y mejoras para que tu sitio siempre esté al día.
+          </p>
+          <ul class="text-sm text-gray-500 space-y-1">
+            <li>✓ Monitoreo 24/7</li>
+            <li>✓ Backups automáticos</li>
+            <li>✓ Soporte prioritario</li>
+          </ul>
+        </div>
+
+      </div>
     </div>
-  </main>
+  </section>
 
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-500 text-sm">
-    <p>&copy; 2026 MiMarca. Todos los derechos reservados.</p>
+  <!-- CTA -->
+  <section class="py-12 bg-indigo-50">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">¿Listo para empezar?</h2>
+      <p class="text-gray-600 mb-6">Cuéntanos sobre tu proyecto y te ayudamos a hacerlo realidad.</p>
+      <a href="contactos.html" 
+         class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition">
+        Contactar ahora
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p>&copy; 2026 MiSitio. Todos los derechos reservados.</p>
+    </div>
   </footer>
+
+  <!-- ===================== MODAL LOGIN ===================== -->
+  <div id="login-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+    <div class="bg-white rounded-xl shadow-2xl p-8 w-full max-w-md mx-4">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Iniciar sesión</h2>
+        <button onclick="closeLogin()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+      </div>
+      
+      <form onsubmit="event.preventDefault(); alert('Formulario de ejemplo - conecta con tu backend');">
+        <div class="mb-4">
+          <label class="block text-gray-700 font-medium mb-2">Email</label>
+          <input type="email" required
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                 placeholder="tu@email.com">
+        </div>
+        <div class="mb-6">
+          <label class="block text-gray-700 font-medium mb-2">Contraseña</label>
+          <input type="password" required
+                 class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                 placeholder="••••••••">
+        </div>
+        <button type="submit"
+                class="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition font-medium">
+          Entrar
+        </button>
+      </form>
+      
+      <p class="text-center text-sm text-gray-500 mt-4">
+        ¿No tienes cuenta? <a href="#" class="text-indigo-600 hover:underline">Regístrate</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function openLogin() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLogin() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('login-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'login-modal') closeLogin();
+    });
+  </script>
 
 </body>
 </html>
